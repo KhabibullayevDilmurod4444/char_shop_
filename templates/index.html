@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}DriveX — Premium avtomobillar{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> NEXT-GEN AUTOMOTIVE MARKETPLACE</div>
+    <h1>ODDINGIZDA<br><span class="outline-text">CHEGARALAR</span><br><span class="accent">YO‘Q.</span></h1>
+    <p>Har bir yo‘l — yangi imkoniyat. O‘zingizga mos quvvat, uslub va xarakter bilan tanishing.</p>
+    <div class="hero-actions"><a class="button" href="#catalog">Katalogni ko‘rish <span>↗</span></a><a class="button button-ghost" href="{{ url_for('index', category='suv') }}">SUV kolleksiyasi</a></div>
+    <div class="hero-stats"><div><strong>08<span>+</span></strong><small>PREMIUM MODEL</small></div><div><strong>04</strong><small>KATEGORIYA</small></div><div><strong>24/7</strong><small>ONLINE KATALOG</small></div></div>
+  </div>
+  <div class="hero-visual"><div class="hero-image"></div><div class="image-tag"><span>DX / 001</span><b>PURE PERFORMANCE</b></div><div class="hero-orbit"></div><div class="hero-vertical">DRIVEX SIGNATURE SERIES</div></div>
+</section>
+<section class="ticker"><div>PERFORMANCE <i>✳</i> LUXURY <i>✳</i> FREEDOM <i>✳</i> INNOVATION <i>✳</i> PERFORMANCE <i>✳</i> LUXURY <i>✳</i></div></section>
+<section id="catalog" class="catalog-section">
+  <div class="section-heading"><div><div class="eyebrow">CURATED COLLECTION</div><h2>O‘ZINGIZNIKINI <span class="accent">TANLANG.</span></h2></div><p>Har bir detal muhim. Har bir tanlov — sizning uslubingiz.</p></div>
+  <div class="category-tabs">
+    <a class="category-tab {{ 'active' if not selected_category else '' }}" href="{{ url_for('index') }}">BARCHASI</a>
+    {% for key, label in categories.items() %}<a class="category-tab {{ 'active' if selected_category == key else '' }}" href="{{ url_for('index', category=key) }}">{{ label }}</a>{% endfor %}
+  </div>
+  {% if selected_category %}
+    {% if cars %}
+    <div class="car-grid">
+      {% for car in cars %}
+      <article class="car-card">
+        <div class="car-image-wrap"><img src="{{ car.image_url }}" alt="{{ car.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80'"><span class="car-category">{{ categories[car.category] }}</span><span class="car-index">DX-{{ "%03d"|format(car.id) }}</span></div>
+        <div class="car-info"><div class="car-title-row"><h3>{{ car.name }}</h3><span class="car-arrow">↗</span></div><p class="car-specs">{{ car.specs }}</p><p class="car-description">{{ car.description }}</p><div class="car-bottom"><div><small>STARTING AT</small><strong>${{ "{:,}".format(car.price) }}</strong></div><form method="post" action="{{ url_for('add_to_cart', car_id=car.id) }}"><button class="button button-small" type="submit">Savatchaga +</button></form></div></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><h3>Bu kategoriyada hozircha avtomobil yo‘q.</h3><a class="button" href="{{ url_for('index') }}">Barcha modellar</a></div>{% endif %}
+  {% else %}
+    {% for key, group_cars in category_groups.items() %}
+      {% if group_cars %}
+      <section class="category-group">
+        <div class="category-group-heading"><div><div class="eyebrow">DRIVEX / COLLECTION</div><h3>{{ categories[key] }} <span class="accent">COLLECTION</span></h3></div><a class="text-link" href="{{ url_for('index', category=key) }}">Barcha {{ categories[key] }} ↗</a></div>
+        <div class="car-grid">
+          {% for car in group_cars %}
+          <article class="car-card">
+            <div class="car-image-wrap"><img src="{{ car.image_url }}" alt="{{ car.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80'"><span class="car-category">{{ categories[car.category] }}</span><span class="car-index">DX-{{ "%03d"|format(car.id) }}</span></div>
+            <div class="car-info"><div class="car-title-row"><h3>{{ car.name }}</h3><span class="car-arrow">↗</span></div><p class="car-specs">{{ car.specs }}</p><p class="car-description">{{ car.description }}</p><div class="car-bottom"><div><small>STARTING AT</small><strong>${{ "{:,}".format(car.price) }}</strong></div><form method="post" action="{{ url_for('add_to_cart', car_id=car.id) }}"><button class="button button-small" type="submit">Savatchaga +</button></form></div></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</section>
+<section class="manifesto"><div class="manifesto-number">01 / 03</div><div><div class="eyebrow">THE DRIVEX STANDARD</div><h2>ODDIY XARID EMAS.<br><span class="accent">YANGI DARaja.</span></h2></div><p>Minimal interfeys, aniq ma’lumotlar va qulay buyurtma jarayoni — avtomobil tanlashni yangi bosqichga olib chiqadi.</p></section>
+{% endblock %}

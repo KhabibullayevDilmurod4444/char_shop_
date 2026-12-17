@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Kirish' if mode == 'login' else 'Ro‘yxatdan o‘tish' }} — DriveX{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-art"><div class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div><h1>DRIVE<br><span class="accent">YOUR</span><br>LEGACY.</h1><p>DriveX olamiga kiring. O‘zingizga mos avtomobilni toping va yangi yo‘lni boshlang.</p><div class="auth-art-line"></div></div>
+<div class="auth-panel"><div class="eyebrow">SECURE ACCESS / DX</div><h2>{% if mode == 'login' %}Xush kelibsiz.{% elif mode == 'admin_register' %}Admin hisobini yarating.{% else %}DriveX hisobini yarating.{% endif %}</h2>
+<p class="muted">{% if mode == 'login' %}Hisobingizga kirish uchun ma’lumotlarni kiriting.{% elif mode == 'admin_register' %}Admin ro‘yxatdan o‘tishi uchun server tomonidan berilgan maxsus kalit kerak.{% else %}Birinchi kirishda ro‘yxatdan o‘ting — hisob yaratilgach katalog avtomatik ochiladi.{% endif %}</p>
+<form method="post" class="form-stack">
+<label>{% if mode == 'admin_register' %}Admin login{% else %}Login yoki telefon raqami{% endif %}<input name="login" required minlength="3" maxlength="80" autocomplete="username" placeholder="Masalan: user_01"></label>
+<label>Parol<input type="password" name="password" required minlength="{{ 12 if mode == 'admin_register' else (8 if mode == 'register' else 1) }}" autocomplete="{{ 'new-password' if mode != 'login' else 'current-password' }}" placeholder="{{ 'Kamida 12 belgi' if mode == 'admin_register' else 'Kamida 8 belgi' }}"></label>
+{% if mode == 'admin_register' %}<label>Admin ro‘yxatdan o‘tish kaliti<input type="password" name="enrollment_key" required autocomplete="off" placeholder="Server admin kaliti"></label>{% endif %}
+<button class="button button-full" type="submit">{% if mode == 'login' %}Tizimga kirish{% elif mode == 'admin_register' %}Admin hisobini yaratish{% else %}Hisob yaratish{% endif %} <span>↗</span></button></form>
+{% if mode == 'login' %}<div class="auth-switch">Hisobingiz yo‘qmi? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘ting</a></div>{% elif mode == 'admin_register' %}<div class="auth-switch">Oddiy foydalanuvchi? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a></div>{% endif %}{% if mode == 'register' %}<div class="auth-switch"><a href="{{ url_for('admin_register') }}">Admin uchun maxsus ro‘yxatdan o‘tish ↗</a></div>{% endif %}
+<p class="tiny-note">Demo loyiha: haqiqiy to‘lov ma’lumotlarini kiritmang.</p></div></section>
+{% endblock %}

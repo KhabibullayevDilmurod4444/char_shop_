@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Buyurtmalar — DriveX{% endblock %}
+{% block content %}<section class="inner-page"><div class="eyebrow">YOUR GARAGE / ORDERS</div><h1 class="page-title">BUYURTMALAR<span class="accent">.</span></h1>
+{% if orders %}<div class="orders-list">{% for order in orders %}<article class="order-row"><img src="{{ order.image_url }}" alt="{{ order.car_name }}"><div class="order-main"><span class="eyebrow">ORDER #{{ order.id }}</span><h3>{{ order.car_name }}</h3><p>{{ order.delivery_address }}</p><small>{{ order.created_at }}</small></div><div class="order-status"><span class="status-pill">{{ order.status }}</span><small>{{ order.payment_method }}</small></div></article>{% endfor %}</div>{% else %}<div class="empty-state"><h2>Hozircha buyurtma yo‘q.</h2><a class="button" href="{{ url_for('index') }}">Katalogni ko‘rish</a></div>{% endif %}</section>{% endblock %}

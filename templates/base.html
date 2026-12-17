@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DriveX — Premium Auto{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">D</span><span>DRIVE<span class="accent">X</span><small>PERFORMANCE AUTOMOTIVE</small></span></a>
+    <nav class="main-nav">
+      <a href="{{ url_for('index') }}">Katalog</a>
+      {% for key, label in categories.items() %}<a href="{{ url_for('index', category=key) }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Kun va tun rejimini almashtirish" title="Kun / tun rejimi"><span class="theme-icon">☼</span><span class="theme-label">TUN</span></button>
+      <a class="nav-cart" href="{{ url_for('cart') }}">Savatcha <span class="cart-count">{{ cart_count }}</span></a>
+      {% if current_user %}
+        {% if is_admin %}<a class="nav-link" href="{{ url_for('admin_dashboard') }}">Admin</a>{% else %}<a class="nav-link" href="{{ url_for('my_orders') }}">Buyurtmalar</a>{% endif %}
+        <a class="button button-small button-ghost" href="{{ url_for('logout') }}">Chiqish</a>
+      {% else %}
+        <a class="button button-small" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>
+      {% endif %}
+    </div>
+  </header>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><div class="brand footer-brand"><span class="brand-mark">D</span><span>DRIVE<span class="accent">X</span><small>ENGINEERED FOR THE BOLD</small></span></div><p>Premium avtomobillar. Yangi tajriba.</p><span>© 2026 DriveX Demo</span></footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
